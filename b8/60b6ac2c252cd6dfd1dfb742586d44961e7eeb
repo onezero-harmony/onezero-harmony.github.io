@@ -1,0 +1,69 @@
+README.md
+  s_987999b0f67bbc::t_e99b6bbfb10698 1-43
+layouts/_partials/header.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-20
+layouts/section.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-11
+layouts/_partials/extend_footer.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-26
+  s_987999b0f67bbc::t_6f05d5d8412afb 27-29
+layouts/rss.xml
+  s_987999b0f67bbc::t_a1d2845eaef2ce 1-21
+layouts/archives.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-5
+layouts/home.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-3,5-26,32-35
+  s_987999b0f67bbc::t_a1d2845eaef2ce 4,27-31
+  s_987999b0f67bbc::t_f6fc6c4e4885d3 36-49
+layouts/_partials/writing_pages.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-7
+layouts/index.json
+  s_987999b0f67bbc::t_059fd99c38408b 1-5
+layouts/_partials/extend_head.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-22
+assets/css/extended/onezero.css
+  s_987999b0f67bbc::t_a1d2845eaef2ce 41-42,138
+  s_987999b0f67bbc::t_dc4f2d0d7e9b62 137
+  s_987999b0f67bbc::t_2e2e09ccd55d41 1-40,43-136,139-222
+  s_987999b0f67bbc::t_6dc8e4b844a0cc 223-225
+.gitignore
+  s_987999b0f67bbc::t_059fd99c38408b 1-4
+layouts/_partials/essay_card.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-7
+static/favicon.svg
+  s_987999b0f67bbc::t_059fd99c38408b 1
+layouts/single.html
+  s_987999b0f67bbc::t_059fd99c38408b 1-19
+examples/transformer/index.en.md
+  s_987999b0f67bbc::t_8f8ba3e2de8174 1-46
+examples/transformer/index.zh.md
+  s_987999b0f67bbc::t_d7688355366f96 1-45
+hugo.toml
+  s_987999b0f67bbc::t_2bc0e370b9ed42 1-140
+layouts/baseof.html
+  s_987999b0f67bbc::t_54ce5185039929 1-31
+static/vendor/katex/LICENSE
+  s_987999b0f67bbc::t_91d567f10db11f 1-21
+static/vendor/katex/auto-render.min.js
+  s_987999b0f67bbc::t_fd268293e6edb1 1
+static/vendor/katex/katex.min.css
+  s_987999b0f67bbc::t_fce44e0d6dc770 1
+static/vendor/katex/katex.min.js
+  s_987999b0f67bbc::t_0c801625904c8a 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b860b6ac2c252cd6dfd1dfb742586d44961e7eeb",
+  "prompts": {},
+  "sessions": {
+    "s_987999b0f67bbc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bf6-c34c-7d80-90f5-b1b56ecbe1d2",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cxw <cxw@U-39L0300Q-2229.local>"
+    }
+  }
+}
