@@ -1,0 +1,7 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+<article class="essay-card">
+  <div class="essay-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><span>/</span><span>{{ if $zh }}研究笔记{{ else }}Research notes{{ end }}</span>{{ if ne .Lang site.Language.Lang }}<span class="language-badge">中文</span>{{ end }}</div>
+  <h2><a href="{{ .RelPermalink }}"{{ if ne .Lang site.Language.Lang }} lang="{{ .Lang }}"{{ end }}>{{ .Title }}</a></h2>
+  <p class="essay-description"{{ if ne .Lang site.Language.Lang }} lang="{{ .Lang }}"{{ end }}>{{ .Description }}</p>
+  <div class="essay-bottom"><ul class="essay-tags" aria-label="{{ if $zh }}标签{{ else }}Tags{{ end }}">{{ range .GetTerms "tags" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul><a class="read-link" href="{{ .RelPermalink }}">{{ if $zh }}阅读全文{{ else }}Read essay{{ end }}<span class="read-time"> · {{ .ReadingTime }} min</span></a></div>
+</article>

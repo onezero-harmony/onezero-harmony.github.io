@@ -1,0 +1,39 @@
+<script>
+document.querySelectorAll('.post-content table').forEach(table => {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'table-scroll';
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', document.documentElement.lang === 'zh' ? '数据表格，可横向滚动' : 'Data table, scroll horizontally');
+  table.before(wrapper);
+  wrapper.appendChild(table);
+});
+const tocLinks = Array.from(document.querySelectorAll('.article-sidebar a'));
+const headings = Array.from(document.querySelectorAll('.post-content h2, .post-content h3')).filter(h => h.id);
+if (tocLinks.length && headings.length) {
+  let ticking = false;
+  const updateActiveToc = () => {
+    ticking = false;
+    const offset = 130;
+    let activeId = headings[0].id;
+    for (const h of headings) {
+      if (h.getBoundingClientRect().top <= offset) activeId = h.id;
+      else break;
+    }
+    tocLinks.forEach(link => {
+      const active = decodeURIComponent(link.hash.slice(1)) === activeId;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActiveToc);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateActiveToc();
+}
+</script>

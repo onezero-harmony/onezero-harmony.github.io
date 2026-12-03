@@ -1,0 +1,5 @@
+{{- $index := slice -}}
+{{- range partial "writing_pages.html" . -}}
+  {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Description) -}}
+{{- end -}}
+{{- $index | jsonify -}}

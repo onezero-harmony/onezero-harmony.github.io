@@ -1,0 +1,5 @@
+{{ define "main" }}
+<section id="main-content"><header class="page-header"><p class="eyebrow">THE NOTEBOOK</p><h1>{{ .Title }}</h1></header>
+{{ range (partial "writing_pages.html" .).GroupByDate "2006" }}<h2 class="archive-year-label">{{ .Key }}</h2>{{ range .Pages }}{{ partial "essay_card.html" . }}{{ end }}{{ end }}
+</section>
+{{ end }}

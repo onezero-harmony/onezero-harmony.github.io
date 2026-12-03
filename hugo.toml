@@ -1,0 +1,140 @@
+baseURL = "https://onezero-harmony.github.io/"
+title = "OneZero"
+theme = "PaperMod"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+hasCJKLanguage = true
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  env = "production"
+  author = "OneZero"
+  description = "Notes on Machine Intelligence."
+  defaultTheme = "light"
+  disableThemeToggle = false
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowToc = true
+  TocOpen = true
+  ShowCodeCopyButtons = true
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+  displayFullLangName = true
+  mainSections = ["posts", "notes"]
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/onezero-harmony"
+
+# English
+[languages.en]
+  label = "English"
+  locale = "en-US"
+  weight = 1
+  title = "OneZero"
+
+[languages.en.params.homeInfoParams]
+  Title = "OneZero"
+  Content = """
+  From first principles to intelligence.
+
+  Notes on Large Language Models, Deep Learning,
+  Reinforcement Learning and AI Systems.
+  """
+
+[[languages.en.menu.main]]
+  name = "Blog"
+  pageRef = "/posts"
+  weight = 10
+
+[[languages.en.menu.main]]
+  name = "Archives"
+  pageRef = "/archives"
+  weight = 40
+
+[[languages.en.menu.main]]
+  name = "Search"
+  pageRef = "/search"
+  weight = 50
+
+[[languages.en.menu.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 60
+
+# Chinese
+[languages.zh]
+  label = "中文"
+  locale = "zh-Hans-CN"
+  weight = 2
+  title = "OneZero"
+
+[languages.zh.params]
+  description = "关于机器智能的学习、研究与实践。"
+
+[languages.zh.params.homeInfoParams]
+  Title = "OneZero · 壹零"
+  Content = """
+  从第一性原理出发，探索智能。
+
+  记录大语言模型、深度学习、
+  强化学习与 AI 系统的学习和研究。
+  """
+
+[[languages.zh.menu.main]]
+  name = "博客"
+  pageRef = "/posts"
+  weight = 10
+
+[[languages.zh.menu.main]]
+  name = "归档"
+  pageRef = "/archives"
+  weight = 40
+
+[[languages.zh.menu.main]]
+  name = "搜索"
+  pageRef = "/search"
+  weight = 50
+
+[[languages.zh.menu.main]]
+  name = "关于"
+  pageRef = "/about"
+  weight = 60
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+  codeFences = true
+  guessSyntax = true
+  lineNos = false
+  noClasses = false
+
+[caches.images]
+  dir = ":cacheDir/images"
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+  block = [['$$', '$$'], ['\[', '\]']]
+  inline = [['\(', '\)'], ['$', '$']]
+[params.assets]
+  favicon = "favicon.svg"
+  favicon16x16 = "favicon.svg"
+  favicon32x32 = "favicon.svg"
+  apple_touch_icon = "favicon.svg"
+  safari_pinned_tab = "favicon.svg"
+  theme_color = "#17634c"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false

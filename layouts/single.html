@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ $zh := eq .Lang "zh" }}
+<article class="post-single{{ if eq .Section "posts" }} research-article{{ end }}">
+  <header class="post-header">
+    {{ if eq .Section "posts" }}<a class="back-link" href="{{ "posts/" | relLangURL }}">{{ if $zh }}全部文章{{ else }}All writing{{ end }}</a><p class="eyebrow">RESEARCH NOTES{{ range first 1 (.GetTerms "tags") }} / {{ .LinkTitle }}{{ end }}</p>{{ end }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+    {{ if eq .Section "posts" }}<div class="post-meta">{{ partial "post_meta.html" . }}</div>{{ end }}
+  </header>
+  <div class="article-layout">
+    {{ if and (.Param "ShowToc") (gt (len .Fragments.Headings) 0) }}
+    <aside class="article-sidebar"><details class="toc" open><summary>{{ if $zh }}本文目录{{ else }}On this page{{ end }}</summary><div class="inner">{{ .TableOfContents }}</div></details></aside>
+    {{ end }}
+    <div class="article-body"><div class="post-content md-content">{{ partial "anchored_headings.html" .Content }}</div>
+      {{ if eq .Section "posts" }}<footer class="post-footer"><p class="article-end">{{ if $zh }}感谢阅读。{{ else }}Thanks for reading.{{ end }}</p><ul class="post-tags">{{ range .GetTerms "tags" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul></footer>{{ end }}
+    </div>
+  </div>
+</article>
+{{ end }}

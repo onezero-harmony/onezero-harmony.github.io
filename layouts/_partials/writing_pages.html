@@ -1,0 +1,7 @@
+{{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- if not $pages -}}
+  {{- range hugo.Sites -}}
+    {{- $pages = $pages | union (where .RegularPages "Section" "in" site.Params.mainSections) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages.ByDate.Reverse -}}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section id="main-content">
+  <header class="page-header"><p class="eyebrow">THE NOTEBOOK</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}</header>
+  {{ if .Content }}<div class="post-content md-content">{{ .Content }}</div>{{ end }}
+  {{ $pages := .RegularPages.ByDate.Reverse }}
+  {{ if in site.Params.mainSections .Section }}{{ $pages = partial "writing_pages.html" . }}{{ end }}
+  {{ $paginator := .Paginate $pages }}
+  {{ range $paginator.Pages }}{{ partial "essay_card.html" . }}{{ end }}
+  {{ if gt $paginator.TotalPages 1 }}<nav class="pagination" aria-label="Pagination">{{ with $paginator.Prev }}<a href="{{ .URL }}">{{ i18n "prev_page" }}</a>{{ end }}{{ with $paginator.Next }}<a href="{{ .URL }}">{{ i18n "next_page" }}</a>{{ end }}</nav>{{ end }}
+</section>
+{{ end }}
